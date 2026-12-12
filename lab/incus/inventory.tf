@@ -7,6 +7,10 @@ locals {
     for name, node in var.nodes :
     name => node if node.role == "worker"
   }
+  wazuh = {
+    for name, node in var.nodes :
+    name => node if node.role == "wazuh"
+  }
 }
 
 resource "local_file" "ansible_inventory" {
@@ -32,6 +36,22 @@ resource "local_file" "ansible_inventory" {
               for name, node in local.worker_nodes :
               name => { ansible_host = node.ip }
             }
+          }
+          wazuh = {
+            hosts = {
+              for name, node in local.wazuh :
+              name => { ansible_host = node.ip }
+            }
+          }
+          wazuh_agents = {
+            hosts = merge(
+              {
+                for name, node in local.control_plane_nodes :
+                name => {}
+              },
+              { for name, node in local.worker_nodes :
+                name => {}
+            })
           }
         }
       }

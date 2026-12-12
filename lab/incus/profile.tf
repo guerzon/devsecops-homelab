@@ -1,5 +1,5 @@
-resource "incus_profile" "kubeadm" {
-  name = "kubeadm"
+resource "incus_profile" "devsecopslab" {
+  name = "devsecopslab"
 
   device {
     name = "eth0"
@@ -7,7 +7,7 @@ resource "incus_profile" "kubeadm" {
 
     properties = {
       nictype = "bridged"
-      parent  = "${incus_network.kubeadm.name}"
+      parent  = "${incus_network.devsecopslab.name}"
     }
   }
 

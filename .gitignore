@@ -14,3 +14,6 @@ Goals.md
 ansible/inventories/lab/
 ansible/collections/
 ansible/.venv
+
+# Wazuh
+ansible/roles/wazuh-ansible
