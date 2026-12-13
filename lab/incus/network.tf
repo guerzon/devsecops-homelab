@@ -1,5 +1,5 @@
-resource "incus_network" "kubeadm" {
-  name = "kubeadm"
+resource "incus_network" "devsecopslab" {
+  name = "devsecopslab"
 
   config = {
     "ipv4.address" = var.network_address

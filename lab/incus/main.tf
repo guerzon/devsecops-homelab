@@ -5,7 +5,7 @@ resource "incus_instance" "nodes" {
   image = var.image
   type  = "virtual-machine"
 
-  profiles = [incus_profile.kubeadm.name]
+  profiles = [incus_profile.devsecopslab.name]
 
   config = {
     "limits.cpu"    = tostring(each.value.cpu)
@@ -13,11 +13,13 @@ resource "incus_instance" "nodes" {
     "cloud-init.user-data" = "#cloud-config\n${yamlencode({
       users = [
         {
-          name                = "ubuntu"
+          name                = var.ssh_user
           groups              = ["sudo"]
           shell               = "/bin/bash"
           sudo                = "ALL=(ALL) NOPASSWD:ALL"
           ssh_authorized_keys = [var.ssh_public_key]
+          passwd              = var.ubuntu_password_hash
+          lock_passwd         = false
         }
       ]
       packages = ["qemu-guest-agent", "ssh"]
@@ -29,7 +31,7 @@ resource "incus_instance" "nodes" {
     name = "eth0"
     type = "nic"
     properties = {
-      network        = incus_network.kubeadm.name
+      network        = incus_network.devsecopslab.name
       "ipv4.address" = each.value.ip
     }
   }
