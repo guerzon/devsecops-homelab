@@ -1,0 +1,7 @@
+skip_list:
+  - yaml[comments]
+  - schema[meta]
+
+exclude_paths:
+  - roles/UBUNTU26-CIS
+  - roles/wazuh-ansible
