@@ -1,7 +1,9 @@
 ---
-- name: Run OS hardening
+- name: Apply CIS hardening
   hosts: all
   become: true
   gather_facts: true
   roles:
-    - os_hardening
+    - role: UBUNTU26-CIS
+  tags:
+    - level1-server

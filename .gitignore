@@ -15,5 +15,6 @@ ansible/inventories/lab/
 ansible/collections/
 ansible/.venv
 
-# Wazuh
+# Cloned roles
 ansible/roles/wazuh-ansible
+ansible/roles/UBUNTU26-CIS
