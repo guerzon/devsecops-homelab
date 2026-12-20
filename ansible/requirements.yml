@@ -7,3 +7,4 @@ roles:
     version: 1.0.0
 collections:
   - name: community.general
+  - name: ansible.posix
