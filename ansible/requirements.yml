@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+---
 roles:
   - name: guerzon.wazuh
     version: 0.1.0
