@@ -1,6 +1,8 @@
-- hosts: wazuhsrv
-  become: yes
-  become_user: root
+---
+- name: Set up Wazuh server
+  hosts: wazuhsrv
+  become: true
+  gather_facts: true
   roles:
     - role: guerzon.wazuh
   tags:

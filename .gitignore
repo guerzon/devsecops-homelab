@@ -21,3 +21,5 @@ ansible/roles/UBUNTU26-CIS
 
 # Secrets
 ansible/.vault_pass
+
+ansible/.ansible
