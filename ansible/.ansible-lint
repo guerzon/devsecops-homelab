@@ -4,4 +4,4 @@ skip_list:
 
 exclude_paths:
   - roles/UBUNTU26-CIS
-  - roles/wazuh-ansible
+  - roles/wazuh

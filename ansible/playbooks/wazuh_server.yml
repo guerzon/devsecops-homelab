@@ -1,0 +1,23 @@
+- hosts: wazuhsrv
+  become: yes
+  become_user: root
+  roles:
+    - role: guerzon.wazuh
+  tags:
+    - server
+  vars:
+    monopass: !vault |
+              $ANSIBLE_VAULT;1.1;AES256
+              39663434356630633630336435346339323661343564383334323661616464633631386630613063
+              6236393937386131383133666431313438386530363933610a636236386336373935636133336664
+              66323236346335306235333831333339356162343332376138313837386537363933623631376137
+              6264613737623033330a656331623834353863643437393732666665386561343862316134626436
+              3634
+  tasks:
+    - name: Allow firewall access for wazuh dashboard
+      community.general.ufw:
+        rule: allow
+        port: "{{ item }}"
+      loop:
+        - 80
+        - 443

@@ -67,17 +67,11 @@ pip install -r requirements.txt
    cd ansible
    python3 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.lock.txt
-   ansible-galaxy collection install -r requirements.yml
-
-   # Hardening
-   git clone --depth 1 https://github.com/ansible-lockdown/UBUNTU26-CIS.git roles/UBUNTU26-CIS
-   
-   # Wazuh
-   git clone --branch v4.14.11 https://github.com/wazuh/wazuh-ansible.git roles/wazuh-ansible
+   ansible-galaxy role install -r requirements.yml
    ```
 
-4. Build everything (OS hardening):
+4. Build everything:
  
    ```bash
-   ansible-playbook playbooks/site.yml
+   ansible-playbook -K playbooks/site.yml
    ```
