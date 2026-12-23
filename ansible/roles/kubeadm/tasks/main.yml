@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Node prerequisites
+  ansible.builtin.import_tasks: prereqs.yml
+
+- name: Container runtime
+  ansible.builtin.import_tasks: containerd.yml
+
+- name: Packages
+  ansible.builtin.import_tasks: packages.yml
+
+- name: Initialize the control plane
+  ansible.builtin.import_tasks: init.yml
+  when: inventory_hostname == kubeadm_init_host

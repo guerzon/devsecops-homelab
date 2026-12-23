@@ -5,5 +5,5 @@
 - name: Set up a Wazuh server
   import_playbook: playbooks/wazuh_server.yml
 
-# - name: Build hardened kubeadm cluster
-#   import_playbook: playbooks/cluster.yml
+- name: Build hardened kubeadm cluster
+  import_playbook: playbooks/kubeadm.yml

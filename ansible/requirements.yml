@@ -8,3 +8,4 @@ roles:
 collections:
   - name: community.general
   - name: ansible.posix
+  - name: kubernetes.core

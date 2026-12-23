@@ -7,3 +7,6 @@
     - role: UBUNTU26-CIS
   tags:
     - level1-server
+  vars:
+    ubtu26cis_rule_1_1_1_6: false # overlayfs required by containerd
+    ubtu26cis_rule_1_3_1_3: false # runc fails with complain flag
