@@ -12,3 +12,7 @@
 - name: Initialize the control plane
   ansible.builtin.import_tasks: init.yml
   when: inventory_hostname == kubeadm_init_host
+
+- name: Join worker nodes
+  ansible.builtin.import_tasks: worker.yml
+  when: inventory_hostname in groups['workers']

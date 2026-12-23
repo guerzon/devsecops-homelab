@@ -30,7 +30,7 @@
   notify: Rescan sysctl
 
 - name: Ensure sysctl is reloaded
-  ansible.legacy.meta: flush_handlers
+  ansible.builtin.meta: flush_handlers
 
 - name: Configure ufw
   block:

@@ -64,3 +64,9 @@
         # make sure Cilium uses the pod network range kubeadm_pod_subnet
         ipam:
           mode: kubernetes
+
+- name: Generate the join command
+  ansible.builtin.command: kubeadm token create --print-join-command
+  register: kubeadm_join_command
+  no_log: true
+  changed_when: false
