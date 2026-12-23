@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+---
+kubeadm_kubernetes_version: "1.38"
+kubeadm_pod_subnet: "10.10.0.0/16"
+
+kubeadm_node_subnet: "10.150.11.0/24"
+
+kubeadm_init_host: "{{ groups['control_plane'][0] }}"
+kubeadm_cilium_version: "1.20.6"
+
+kubeadm_ufw_node_ports:            # between cluster nodes, both directions
+  - { port: "6443", proto: tcp }  # API server
+  - { port: "10250", proto: tcp }  # kubelet
+  - { port: "8472", proto: udp }  # Cilium VXLAN
+  - { port: "4240", proto: tcp }  # Cilium health
+  - { port: "4244", proto: tcp }  # Hubble (if enabled)

@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Initialize the kubeadm cluster
+  ansible.builtin.command:
+    cmd: kubeadm init --pod-network-cidr {{ kubeadm_pod_subnet }}
+    creates: /etc/kubernetes/admin.conf
+  timeout: 300
+  changed_when: false
+  register: kubeadm_init_output
+
+- name: Print kubeadm_init_output
+  ansible.builtin.debug:
+    var: kubeadm_init_output.stdout_lines
+
+- name: Install Cilium
+  block:
+
+  - name: Install Helm's APT repository
+    ansible.builtin.deb822_repository:
+      name: helm
+      types: deb
+      uris: "https://packages.buildkite.com/helm-linux/helm-debian/any/"
+      suites: any
+      components: main
+      signed_by: https://packages.buildkite.com/helm-linux/helm-debian/gpgkey
+
+  - name: Install helm package
+    ansible.builtin.apt:
+      name:
+      - helm
+      state: present
+      update_cache: true
+
+  - name: Create .kube for the root user
+    ansible.builtin.file:
+      path: /root/.kube
+      state: directory
+      mode: "0700"
+
+  - name: Copy the admin config for the root user
+    ansible.builtin.copy:
+      src: /etc/kubernetes/admin.conf
+      dest: /root/.kube/config
+      remote_src: true
+      mode: "0600"
+
+  - name: Add the Cilium Helm repository
+    kubernetes.core.helm_repository:
+      name: cilium
+      repo_url: https://helm.cilium.io/
+    timeout: 60
+
+  - name: Install Cilium {{ kubeadm_cilium_version }}
+    kubernetes.core.helm:
+      name: cilium
+      chart_ref: cilium/cilium
+      chart_version: "{{ kubeadm_cilium_version }}"
+      release_namespace: kube-system
+      wait: true
+      timeout: 20m
+      values:
+        operator:
+          replicas: 1
+        # make sure Cilium uses the pod network range kubeadm_pod_subnet
+        ipam:
+          mode: kubernetes
+
+- name: Generate the join command
+  ansible.builtin.command: kubeadm token create --print-join-command
+  register: kubeadm_join_command
+  no_log: true
+  changed_when: false

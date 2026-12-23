@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Join the cluster
+  ansible.builtin.command:
+    cmd: "{{ hostvars[kubeadm_init_host].kubeadm_join_command.stdout }}"
+    creates: /etc/kubernetes/kubelet.conf
+  register: kubeadm_worker_join_output
+  no_log: true
+  changed_when: false
+
+- name: Print join result
+  ansible.builtin.debug:
+    var: kubeadm_worker_join_output.stdout_lines

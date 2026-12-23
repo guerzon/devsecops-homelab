@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+---
+roles:
+  - name: guerzon.wazuh
+    version: 0.1.0
+  - src: https://github.com/ansible-lockdown/UBUNTU26-CIS
+    version: 1.0.0
+collections:
+  - name: community.general
+  - name: ansible.posix
+  - name: kubernetes.core

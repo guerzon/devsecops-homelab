@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: MIT
+---
+- name: Disable swap
+  block:
+
+  - name: Mask swap.target so no swap unit is activated at boot
+    ansible.builtin.systemd:
+      name: swap.target
+      masked: true
+
+  - name: Remove swap entries in /etc/fstab
+    ansible.posix.mount:
+      path: "{{ item }}"
+      fstype: swap
+      state: absent
+    loop:
+    - none
+    - swap
+
+  - name: Disable active swap
+    ansible.builtin.command: swapoff -a
+    when: ansible_facts['swaptotal_mb'] > 0
+    changed_when: true
+
+- name: Configure sysctl
+  ansible.builtin.template:
+    src: sysctl.conf.j2
+    dest: /etc/sysctl.d/99-kubernetes.conf
+    mode: "0644"
+  notify: Rescan sysctl
+
+- name: Ensure sysctl is reloaded
+  ansible.builtin.meta: flush_handlers
+
+- name: Configure ufw
+  block:
+
+  - name: Allow intra-cluster traffic inbound
+    community.general.ufw:
+      rule: allow
+      direction: in
+      from_ip: "{{ kubeadm_node_subnet }}"
+      port: "{{ item.port }}"
+      proto: "{{ item.proto }}"
+    loop: "{{ kubeadm_ufw_node_ports }}"
+
+  - name: Allow intra-cluster traffic outbound
+    community.general.ufw:
+      rule: allow
+      direction: out
+      to_ip: "{{ kubeadm_node_subnet }}"
+      port: "{{ item.port }}"
+      proto: "{{ item.proto }}"
+    loop: "{{ kubeadm_ufw_node_ports }}"
+
+  - name: Allow host <-> pod network
+    community.general.ufw:
+      rule: allow
+      direction: "{{ item.dir }}"
+      from_ip: "{{ item.from }}"
+      to_ip: "{{ item.to }}"
+    loop:
+    - { dir: in, from: "{{ kubeadm_pod_subnet }}", to: any }          # pods → API server, DNS on the host
+    - { dir: out, from: any, to: "{{ kubeadm_pod_subnet }}" }  # kubelet probes → pods
+
+  - name: Allow routed pod traffic
+    community.general.ufw:
+      rule: allow
+      route: true
+      from_ip: "{{ item.from }}"
+      to_ip: "{{ item.to }}"
+    loop:
+    - { from: "{{ kubeadm_pod_subnet }}", to: any }
+    - { from: any, to: "{{ kubeadm_pod_subnet }}" }

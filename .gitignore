@@ -16,5 +16,10 @@ ansible/collections/
 ansible/.venv
 
 # Cloned roles
-ansible/roles/wazuh-ansible
+ansible/roles/guerzon.wazuh
 ansible/roles/UBUNTU26-CIS
+
+# Secrets
+ansible/.vault_pass
+
+ansible/.ansible
